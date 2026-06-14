@@ -101,13 +101,14 @@
         /* Średniowieczny inicjał księgi */
         .lore-box p::first-letter, #gate-screen p:first-of-type::first-letter {
             font-family: 'Cinzel', serif;
-            font-size: 3.5rem;
+            font-size: 4.2rem;       
             float: left;
-            margin-right: 8px;
-            margin-top: -5px;
+            line-height: 0.4;        
+            margin-right: 12px;      
+            margin-top: 6px;         
             color: var(--royal-red);
             font-weight: bold;
-            text-shadow: 1px 1px 0px var(--gold);
+            text-shadow: 2px 2px 0px var(--gold); 
         }
 
         .lore-box {
@@ -209,7 +210,6 @@
             margin-bottom: 5px;
         }
 
-        /* Stylizacja Królewskiego Licznika Czasu */
         .countdown-container {
             background: rgba(44, 26, 4, 0.05);
             border: 2px double var(--dark-gold);
@@ -248,12 +248,28 @@
         }
 
         .error-msg {
-            color: #a01010;
+            color: #8a1a1a;
             font-family: 'MedievalSharp', cursive;
             font-weight: bold;
-            margin-top: 15px;
-            display: none;
-            font-size: 1.1rem;
+            margin: 20px auto 0 auto;
+            padding: 12px 20px;
+            display: none; 
+            font-size: 1.15rem;
+            background: rgba(160, 16, 16, 0.08); 
+            border: 1px dashed #a01010;          
+            border-radius: 4px;
+            max-width: 450px;
+            line-height: 1.5;
+            box-shadow: 0 2px 6px rgba(160, 16, 16, 0.1);
+        }
+
+        .error-msg strong {
+            color: #b31414;
+            font-family: 'Cinzel', serif; 
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-top: 4px;
         }
     </style>
 </head>
@@ -284,7 +300,9 @@
                 <input type="text" id="scroll-key" placeholder="Wpisz hasło z odnalezionego punktu..." onkeypress="handleKeyPress(event)">
                 <br>
                 <button onclick="revealQuest()">Zbadaj Krainę</button>
-                <div id="error-message" class="error-msg">❌ Mgła chaosu blokuje to przejście! Hasło jest niepoprawne.</div>
+                <div id="error-message" class="error-msg">
+                Mgła chaosu blokuje to przejście! <br><strong>Hasło jest niepoprawne.</strong>
+                </div>
             </div>
         </div>
 
@@ -436,7 +454,7 @@
         </div>
 
         <div class="scroll-footer">
-            Dano w Roku Pańskim 2026. Przepowiednia wypełnia się na Waszych oczach.
+            Utworzono w Roku Pańskim 2026. Przepowiednia wypełnia się na Waszych oczach.
         </div>
 
     </div>

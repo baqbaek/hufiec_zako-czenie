@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakończenie Roku Hufca - Szlak Wędrowców</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=MedievalSharp&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --gold: #c5a059;
+            --dark-gold: #8a6d3b;
+            --parchment: #f2e6ce;
+            --dark-wood: #2c1a04;
+            --iron: #3a3a3a;
+            --royal-red: #5c1414;
+        }
+
+        body {
+            background-color: #120b02;
+            background-image: radial-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.95)), url('https://www.transparenttextures.com/patterns/dark-brick-wall.png');
+            color: var(--dark-wood);
+            font-family: 'EB Garamond', serif;
+            font-size: 1.3rem;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .parchment-scroll {
+            background: var(--parchment);
+            background-image: url('https://www.transparenttextures.com/patterns/parchment.png');
+            max-width: 750px;
+            width: 100%;
+            padding: 35px 45px;
+            border: 15px solid var(--dark-gold);
+            border-image: outset;
+            border-radius: 4px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.9), inset 0 0 50px rgba(138, 109, 59, 0.4);
+            position: relative;
+        }
+
+        @media (max-width: 480px) {
+            .parchment-scroll {
+                padding: 20px 20px;
+                border: 8px solid var(--dark-gold);
+            }
+        }
+
+        .parchment-scroll::before, .parchment-scroll::after {
+            content: "✦ ⚜ 🧭 ⚜ ✦";
+            display: block;
+            text-align: center;
+            color: var(--dark-gold);
+            font-size: 1.4rem;
+            letter-spacing: 8px;
+            margin: 15px 0;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3 {
+            font-family: 'MedievalSharp', cursive;
+            text-align: center;
+            color: var(--royal-red);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            border-bottom: 2px dashed var(--dark-gold);
+            padding-bottom: 15px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            margin-top: 10px;
+        }
+
+        h3 {
+            text-align: left;
+            border-bottom: 1px solid var(--dark-gold);
+            padding-bottom: 5px;
+            margin-top: 30px;
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Średniowieczny inicjał księgi */
+        .lore-box p::first-letter, #gate-screen p:first-of-type::first-letter {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            float: left;
+            margin-right: 8px;
+            margin-top: -5px;
+            color: var(--royal-red);
+            font-weight: bold;
+            text-shadow: 1px 1px 0px var(--gold);
+        }
+
+        .lore-box {
+            background: rgba(138, 109, 59, 0.08);
+            border: 1px dashed var(--dark-gold);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+            font-style: italic;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        .gatehouse {
+            text-align: center;
+            margin: 30px 0;
+            padding: 25px;
+            border: 2px double var(--dark-gold);
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 4px;
+        }
+
+        input[type="text"] {
+            font-family: 'MedievalSharp', cursive;
+            padding: 12px;
+            font-size: 1.1rem;
+            border: 2px solid var(--dark-gold);
+            background: #fffdf9;
+            color: var(--dark-wood);
+            text-align: center;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 280px;
+            box-sizing: border-box;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--royal-red);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.15), 0 0 8px rgba(92, 20, 20, 0.3);
+        }
+
+        button {
+            font-family: 'MedievalSharp', cursive;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            background: var(--royal-red);
+            color: var(--parchment);
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #7d1e1e;
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.35);
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .btn-center {
+            display: block;
+            margin: 30px auto 0 auto;
+        }
+
+        .quest-page {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .proof-box {
+            background: rgba(92, 20, 20, 0.04);
+            border: 1px solid rgba(92, 20, 20, 0.15);
+            border-left: 5px solid var(--royal-red);
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .proof-title {
+            font-family: 'MedievalSharp', cursive;
+            color: var(--royal-red);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Stylizacja Królewskiego Licznika Czasu */
+        .countdown-container {
+            background: rgba(44, 26, 4, 0.05);
+            border: 2px double var(--dark-gold);
+            padding: 15px;
+            text-align: center;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+        }
+
+        .countdown-title {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.1rem;
+            color: var(--royal-red);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .countdown-display {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #2c1a04;
+            letter-spacing: 2px;
+        }
+
+        .scroll-footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #555;
+            border-top: 1px solid rgba(138, 109, 59, 0.3);
+            padding-top: 15px;
+            font-style: italic;
+        }
+
+        .error-msg {
+            color: #a01010;
+            font-family: 'MedievalSharp', cursive;
+            font-weight: bold;
+            margin-top: 15px;
+            display: none;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="parchment-scroll">
+        
+        <div id="gate-screen">
+            <h1>Kroniki Szlaku Wędrowców</h1>
+            <h2>– Naprawa Zegara Dróg –</h2>
+            
+            <p>Dawno temu wszystkie krainy żyły razem w zgodzie. W lasach mieszkali elfowie i druidzi, w górach krasnoludy, na starych wieżach magowie, a mostów pilnowali strażnicy oraz trolle. Łączył ich <strong>Szlak Wędrowców</strong> — sieć tajemnych przejść, dzięki którym bezpiecznie podróżowano i wymieniano się wiedzą.</p>
+            
+            <p>W sercu świata znajdował się <strong>Zegar Dróg</strong>. Nie odmierzał zwykłego czasu — dbał, by każda ścieżka prowadziła tam, gdzie powinna. Niestety, pewnej nocy rozległ się potężny huk, a Zegar rozpadł się na kawałki. Mapy przestały się zgadzać, drogowskazy zniknęły, a mieszkańcy zamknęli się w swoich osadach, tracąc do siebie zaufanie.</p>
+            
+            <div class="countdown-container">
+                <div class="countdown-title">⏳ Czas do ostatecznego rozpadu Szlaku:</div>
+                <div class="countdown-display" id="global-countdown">--d --h --m --s</div>
+            </div>
+
+            <div class="lore-box">
+                <p>Kiedy ścieżki zaginą, a krainy podzieli chaos, przybędą Wędrowcy. Nie będą najpotężniejsi ani najsławniejsi, lecz połączą to, co zostało rozdzielone.</p>
+            </div>
+            
+            <p>To o Was mówi starożytna przepowiednia, Zuchy i Harcerze! Stukacie właśnie do bram jednej z zagubionych krain. Wpiszcie jej sekretne Token (hasło), by naprawić cząstkę zniszczonego świata.</p>
+            
+            <div class="gatehouse">
+                <input type="text" id="scroll-key" placeholder="Wpisz hasło z odnalezionego punktu..." onkeypress="handleKeyPress(event)">
+                <br>
+                <button onclick="revealQuest()">Zbadaj Krainę</button>
+                <div id="error-message" class="error-msg">❌ Mgła chaosu blokuje to przejście! Hasło jest niepoprawne.</div>
+            </div>
+        </div>
+
+        <div id="pt-mapa2026" class="quest-page">
+            <h2>Próba I: Kartograf Wędrowców</h2>
+            <div class="lore-box">
+                <p>Po rozpadzie Zegara Dróg wszystkie stare mapy przestały się zgadzać, a wędrowcy gubią się zaraz po wyjściu ze swoich osad. Musicie stworzyć nowy glejt drogi dla zagubionych elfów i krasnoludów.</p>
+            </div>
+            <h3>Dekret Misji:</h3>
+            <p>Wytężcie zmysły i zbadajcie tutejszy teren. Narysujcie dokładny fragment mapy tutejszego parku. Wasz pergamin musi zawierać <strong>minimum 5 kluczowych punktów orientacyjnych</strong> (np. wiekowe drzewa, kapliczki, mosty, bramy krainy), które pomogą scalić zniszczony Szlak.</p>
+            <div class="proof-box">
+                <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
+                Nowo narysowana mapa, którą musicie fizycznie dostarczyć na zakończenie gry przy głównym obozowisku.
+            </div>
+            <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
+        </div>
+
+        <div id="pt-bystreoko" class="quest-page">
+            <h2>Próba II: Oko Elfa</h2>
+            <div class="lore-box">
+                <p>Płochliwe Elfy, uciekając przed chaosem, ukryły w swoim magicznym zwierciadle (kodzie QR) obraz miejsca, w którym rzekomo spadł jeden z odłamków Zegara Dróg. Nie ufają nikomu, więc zakodowały tę wiadomość.</p>
+            </div>
+            <h3>Dekret Misji:</h3>
+            <p>Przyjrzyjcie się uważnie obrazowi przesłanemu przez Oko Elfa. Przeszukajcie najbliższe otoczenie krainy i znajdźcie dokładnie to samo miejsce, które zostało uwiecznione na tajemniczym wizerunku.</p>
+            <div class="proof-box">
+                <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
+                Grupowe selfie (zdjęcie) Waszego patrolu wykonane dokładnie w tym odnalezionym, elfim miejscu.
+            </div>
+            <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
+        </div>
+
+        <div id="pt-skarbynatury" class="quest-page">
+            <h2>Próba III: Poszukiwacze Cech</h2>
+            <div class="lore-box">
+                <p>Wielki wybuch rozsypał magiczne artefakty mieszkańców po całym lesie. Elfowie znaleźli ciężkie kowadła krasnoludów, a wróżki tajemne księgi magów. Aby odnowić handel i zaufanie, musimy udowodnić, że potrafimy sortować odnalezione rzeczy.</p>
+            </div>
+            <h3>Dekret Misji:</h3>
+            <p>Przeszukajcie runo leśne oraz tutejsze trakty, aby skompletować i posegregować zagubione przedmioty o następujących cechach:</p>
+            <ul>
+                <li>Coś szkarłatnego (czerwonego) jak szaty magów</li>
+                <li>Coś o barwie złota (yellow) ze skarbca krasnoludów</li>
+                <li>Coś idealnie okrągłego niczym tarcza strażnika</li>
+                <li>Coś podłużnego (długiego) na wzór elfickiej strzały</li>
+                <li>Coś szpiczastego niczym kapelusz czarodzieja</li>
+            </ul>
+            <div class="proof-box">
+                <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
+                Jedno wspólne zdjęcie przedstawiające wszystkie pięć odnalezionych darów natury ułożonych obok siebie.
+            </div>
+            <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
+        </div>
+
+        <div id="pt-totemlasu" class="quest-page">
+            <h2>Próba IV: Kamień Pamięci</h2>
+            <div class="lore-box">
+                <p>Krainy zapomniały o dawnym przymierzu. Każda rasa zamknęła się w swojej warowni. Przepowiednia mówi jednak, że herby prawdziwych Wędrowców przywrócą pamięć o dawnej jedności.</p>
+            </div>
+            <h3>Dekret Misji:</h3>
+            <p>Zostawcie w tym miejscu trwały znak Waszego przybycia. Używając wyłącznie darów lasu (opadłych liści, suchych patyków, mchów, szyszek i kamieni), ułóżcie na ziemi wielki i rozpoznawalny symbol (herb/totem) Waszego patrolu.</p>
+            <div class="proof-box">
+                <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
+                Fotografia (zdjęcie) ukończonego herbu uchwycona z góry.
+            </div>
+            <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
+        </div>
+
+        <div id="pt-twierdza" class="quest-page">
+            <h2>Próba V: Leśny Architekt</h2>
+            <div class="lore-box">
+                <p>Z powodu zniknięcia Szlaku, wielu podróżnych i małych leśnych duszków utknęło między krainami. Bezpieczne gospody opustoszały, a uchodźcy potrzebują schronienia przed nocnym chłodem.</p>
+            </div>
+            <h3>Dekret Misji:</h3>
+            <p>Zostańcie budowniczymi nowej ery. Używając powalonych gałęzi, kory i suchych materiałów naturalnych, wznieście bezpieczny szałas lub schronienie dla zagubionych wędrowców. Budowla musi być stabilna i chronić przed wiatrem!</p>
+            <div class="proof-box">
+                <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
+                Zdjęcie gotowego szałasu z dumnymi budowniczymi w środku lub obok niego.
+            </div>
+            <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
+        </div>
+
+        <div id="pt-sercerycerza" class="quest-page">
+            <h2>Próba VI: Próba Dobrego Uczynku</h2>
+            <div class="lore-box">
+                <p>Chaos sprawił, że mieszkańcy przestali sobie ufać. Magowie zamknęli wieże, a krasnoludy zaryglowały kopalnie. Aby stopić lody nienawiści, potrzebujemy starożytnej magii – bezinteresownej życzliwości rycerskiej.</p>
+            </div>
+            <h3>Dekret Misji:</h3>
+            <p>Wykonajcie jeden bezinteresowny, dobry uczynek. Może to być pomoc napotkanemu przechodniowi, oczyszczenie kawałka lasu ze śmieci nieprzyjaciela, lub pomocna dłoń (wiedza, wsparcie) podana innemu patrolowi Wędrowców napotkanemu na ścieżce.</p>
+            <div class="proof-box">
+                <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
+                Dokładny, pisemny zapis w Waszym dzienniku wyprawy, opisujący co i dla kogo uczyniliście.
+            </div>
+            <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
+        </div>
+
+        <div id="pt-okoastrologa" class="quest-page">
+            <h2>Próba VII: Mistrz Szacowania</h2>
+            <div class="lore-box">
+                <p>Magowie z wysokich wież potrzebują precyzyjnych danych do rzucenia czaru zaklęcia przestrzennego, który tymczasowo połączy brzegi rzeki, jednak ich przyrządy pomiarowe uległy zniszczeniu podczas wybuchu Zegara.</p>
+            </div>
+            <h3>Dekret Misji:</h3>
+            <p>Użyjcie mądrości Waszych oczu i kroków. Oszacujcie jak najdokładniej szerokość tutejszego muru warownego lub ścieżki w tym konkretnym miejscu, nie używając nowoczesnych, zakazanych narzędzi magii (telefonów czy miarek).</p>
+            <div class="proof-box">
+                <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
+                Zapisana w metrach lub łokciach szerokość, umieszczona na Waszej karcie gry.
+            </div>
+            <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
+        </div>
+
+        <div id="pt-straznik2min" class="quest-page">
+            <h2>Próba VIII: Wartownik Krainy</h2>
+            <div class="lore-box">
+                <p>Dawni strażnicy bram zgubili swoje klucze i uciekli. Teraz wejść do krain pilnują dzikie trolle, które nie przepuszczą nikogo, kto nie wykaże się żelazną dyscypliną godną straży królewskiej.</p>
+            </div>
+            <h3>Dekret Misji:</h3>
+            <p>Musicie udobruchać trolle i udowodnić swoją wartość. Cały Wasz patrol musi stanąć w wyznaczonym punkcie i przez **dokładnie 2 minuty (120 sekund)** wytrwać w całkowitym bezruchu, skupieniu i ciszy. Każde drgnięcie może rozwścieczyć bestie!</p>
+            <div class="proof-box">
+                <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
+                Pełne, dwuminutowe nagranie wideo dokumentujące Waszą niezłomną i nieruchomą wartę.
+            </div>
+            <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
+        </div>
+
+        <div id="pt-kroniki" class="quest-page">
+            <h2>Próba IX: Odkrywcy Źródeł</h2>
+            <div class="lore-box">
+                <p>Starzy druidzi twierdzą, że prawda o naprawie Zegara Dróg jest zapisana w samych korzeniach tej krainy (parku). Musimy poznać historię tego miejsca, by zrozumieć jego starożytną magię.</p>
+            </div>
+            <h3>Dekret Misji:</h3>
+            <p>Przeszukajcie krainę w poszukiwaniu wiedzy. Czytajcie inskrypcje na kamiennych tablicach lub poproście o pomoc tutejszych starszych mędrców (przechodniów). Dowiedzcie się jak najwięcej na temat historii powstania i dziejów tego parku.</p>
+            <div class="proof-box">
+                <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
+                Krótki, pisemny traktat historyczny spisany na karcie patrolu.
+            </div>
+            <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
+        </div>
+
+        <div id="pt-braterstwo" class="quest-page">
+            <h2>Próba X: Spotkanie Wędrowców</h2>
+            <div class="lore-box">
+                <p>Przepowiednia mówi jasno: krainy połączy tylko ten, kto scali to, co zostało rozdzielone. Samotny patrol nie odbuduje Zegara Dróg – moc drzemie we wspólnocie i przełamaniu izolacji.</p>
+            </div>
+            <h3>Dekret Misji:</h3>
+            <p>Gdy na Szlaku napotkacie inny wędrujący patrol, nie chwytajcie za miecze! Zatrzymajcie się, podajcie sobie dłonie i wspólnie zagrajcie w grę integracyjną lub odtańczcie radosny pląs na cześć nowego Przymierza Krain.</p>
+            <div class="proof-box">
+                <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
+                Oficjalny podpis wodza drugiego patrolu na Waszej karcie oraz nazwa i krótki opis wspólnej zabawy/pląsu.
+            </div>
+            <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
+        </div>
+
+        <div class="scroll-footer">
+            Dano w Roku Pańskim 2026. Przepowiednia wypełnia się na Waszych oczach.
+        </div>
+
+    </div>
+
+    <script>
+        // Główna logika nawigacji krain
+        function revealQuest() {
+            const inputField = document.getElementById('scroll-key');
+            const userInput = inputField.value.trim().toLowerCase(); 
+            const errorMsg = document.getElementById('error-message');
+            const gateScreen = document.getElementById('gate-screen');
+            const targetId = 'pt-' + userInput;
+            const targetElement = document.getElementById(targetId);
+
+            if (targetElement && targetElement.classList.contains('quest-page')) {
+                gateScreen.style.display = 'none';
+                errorMsg.style.display = 'none';
+                targetElement.style.display = 'block';
+                window.scrollTo(0,0);
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function lockScroll() {
+            const pages = document.getElementsByClassName('quest-page');
+            for (let page of pages) {
+                page.style.display = 'none';
+            }
+            document.getElementById('scroll-key').value = '';
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('gate-screen').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                revealQuest();
+            }
+        }
+        const targetDate = new Date("June 20, 2026 12:30:00").getTime();
+        const updateCountdown = setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            const display = document.getElementById("global-countdown");
+            
+            if (difference > 0) {
+                display.innerText = hours + "h " + minutes + "m " + seconds + "s";
+            } else {
+                clearInterval(updateCountdown);
+                display.innerText = "SZLAK ZOSTAŁ ZAMKNIĘTY!";
+                display.style.color = "var(--royal-red)";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

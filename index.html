@@ -44,11 +44,65 @@
             position: relative;
         }
 
-        @media (max-width: 480px) {
-            .parchment-scroll {
-                padding: 20px 20px;
-                border: 8px solid var(--dark-gold);
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
+                align-items: flex-start;
+                font-size: 1.1rem;
             }
+
+            .parchment-scroll {
+                padding: 18px 15px;
+                border: 6px solid var(--dark-gold);
+            }
+
+            .parchment-scroll::before, .parchment-scroll::after {
+                font-size: 1.1rem;
+                letter-spacing: 3px;
+            }
+
+            h1 { font-size: 1.7rem; }
+            h2 { font-size: 1.35rem; }
+            h3 { font-size: 1.15rem; margin-top: 20px; }
+
+            .lore-box p::first-letter,
+            #gate-screen p:first-of-type::first-letter {
+                font-size: 3rem;
+            }
+
+            .lore-box { padding: 12px 14px; margin: 15px 0; }
+
+            .countdown-display { font-size: 1.6rem; }
+            .countdown-title { font-size: 0.9rem; }
+            .countdown-container { padding: 12px; }
+
+            .gatehouse { padding: 14px; margin: 18px 0; }
+
+            input[type="text"] {
+                font-size: 16px;
+                max-width: 100%;
+                padding: 14px 10px;
+            }
+
+            button {
+                width: 100%;
+                padding: 14px 16px;
+                font-size: 1rem;
+                box-sizing: border-box;
+            }
+
+            .btn-complete { margin-top: 20px; margin-bottom: 6px; }
+            .btn-center { margin-top: 10px; }
+
+            .proof-box { padding: 12px; }
+
+            .progress-container { padding: 12px; }
+            .stamp { width: 28px; height: 28px; }
+            .progress-stamps { gap: 10px; }
+
+            ul { padding-left: 20px; }
+
+            .scroll-footer { margin-top: 25px; font-size: 0.85rem; }
         }
 
         .parchment-scroll::before, .parchment-scroll::after {
@@ -265,12 +319,95 @@
 
         .error-msg strong {
             color: #b31414;
-            font-family: 'Cinzel', serif; 
+            font-family: 'Cinzel', serif;
             font-size: 1rem;
             letter-spacing: 0.5px;
             display: block;
             margin-top: 4px;
         }
+
+        .progress-container {
+            background: rgba(44, 26, 4, 0.05);
+            border: 1px dashed var(--dark-gold);
+            padding: 15px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .progress-title {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1rem;
+            color: var(--royal-red);
+            margin-bottom: 10px;
+        }
+
+        .progress-stamps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 8px 0;
+        }
+
+        .stamp {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid var(--dark-gold);
+            background: transparent;
+            display: inline-block;
+            transition: all 0.4s ease;
+        }
+
+        .stamp.done {
+            background: var(--dark-gold);
+            box-shadow: 0 0 8px rgba(197, 160, 89, 0.7);
+        }
+
+        .progress-label {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 0.9rem;
+            color: var(--dark-gold);
+            margin-top: 8px;
+        }
+
+        .btn-complete {
+            background: #2d5a27;
+            border-color: #5a9b53;
+            display: block;
+            margin: 25px auto 10px auto;
+        }
+
+        .btn-complete:hover {
+            background: #3a7032;
+            border-color: #6ab563;
+        }
+
+        .btn-complete:disabled {
+            background: #1a3a17;
+            border-color: #3a6b35;
+            color: #7db87a;
+            cursor: default;
+            transform: none !important;
+            box-shadow: none !important;
+            opacity: 0.85;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%       { transform: translateX(-8px); }
+            30%       { transform: translateX(8px); }
+            45%       { transform: translateX(-6px); }
+            60%       { transform: translateX(6px); }
+            75%       { transform: translateX(-3px); }
+            90%       { transform: translateX(3px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
     </style>
 </head>
 <body>
@@ -290,6 +427,23 @@
                 <div class="countdown-display" id="global-countdown">--d --h --m --s</div>
             </div>
 
+            <div class="progress-container">
+                <div class="progress-title">Naprawiono krain Szlaku:</div>
+                <div class="progress-stamps">
+                    <span class="stamp" id="s-q01"></span>
+                    <span class="stamp" id="s-q02"></span>
+                    <span class="stamp" id="s-q03"></span>
+                    <span class="stamp" id="s-q04"></span>
+                    <span class="stamp" id="s-q05"></span>
+                    <span class="stamp" id="s-q06"></span>
+                    <span class="stamp" id="s-q07"></span>
+                    <span class="stamp" id="s-q08"></span>
+                    <span class="stamp" id="s-q09"></span>
+                    <span class="stamp" id="s-q10"></span>
+                </div>
+                <div class="progress-label"><span id="progress-count">0</span> / 10 krain naprawionych</div>
+            </div>
+
             <div class="lore-box">
                 <p>Kiedy ścieżki zaginą, a krainy podzieli chaos, przybędą Wędrowcy. Nie będą najpotężniejsi ani najsławniejsi, lecz połączą to, co zostało rozdzielone.</p>
             </div>
@@ -306,7 +460,7 @@
             </div>
         </div>
 
-        <div id="pt-mapa2026" class="quest-page">
+        <div id="q01" class="quest-page">
             <h2>Próba I: Kartograf Wędrowców</h2>
             <div class="lore-box">
                 <p>Po rozpadzie Zegara Dróg wszystkie stare mapy przestały się zgadzać, a wędrowcy gubią się zaraz po wyjściu ze swoich osad. Musicie stworzyć nowy glejt drogi dla zagubionych elfów i krasnoludów.</p>
@@ -320,13 +474,16 @@
             <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
         </div>
 
-        <div id="pt-bystreoko" class="quest-page">
+        <div id="q02" class="quest-page">
             <h2>Próba II: Oko Elfa</h2>
             <div class="lore-box">
-                <p>Płochliwe Elfy, uciekając przed chaosem, ukryły w swoim magicznym zwierciadle (kodzie QR) obraz miejsca, w którym rzekomo spadł jeden z odłamków Zegara Dróg. Nie ufają nikomu, więc zakodowały tę wiadomość.</p>
+                <p>Płochliwe Elfy, uciekając przed chaosem, ukryły w swoim magicznym zwierciadle obraz miejsca, w którym rzekomo spadł jeden z odłamków Zegara Dróg. Nie ufają nikomu, więc zakodowały tę wiadomość.</p>
             </div>
             <h3>Dekret Misji:</h3>
             <p>Przyjrzyjcie się uważnie obrazowi przesłanemu przez Oko Elfa. Przeszukajcie najbliższe otoczenie krainy i znajdźcie dokładnie to samo miejsce, które zostało uwiecznione na tajemniczym wizerunku.</p>
+            <div style="text-align:center; margin: 20px 0;">
+                <img src="1.png" alt="Tajemniczy wizerunek Elfów" oncontextmenu="return false;" draggable="false" style="max-width:100%; border: 4px solid var(--dark-gold); border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); user-select:none; -webkit-user-select:none;">
+            </div>
             <div class="proof-box">
                 <span class="proof-title">🛡️ Dowód dla Starszyzny Hufca:</span>
                 Grupowe selfie (zdjęcie) Waszego patrolu wykonane dokładnie w tym odnalezionym, elfim miejscu.
@@ -334,7 +491,7 @@
             <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
         </div>
 
-        <div id="pt-skarbynatury" class="quest-page">
+        <div id="q03" class="quest-page">
             <h2>Próba III: Poszukiwacze Cech</h2>
             <div class="lore-box">
                 <p>Wielki wybuch rozsypał magiczne artefakty mieszkańców po całym lesie. Elfowie znaleźli ciężkie kowadła krasnoludów, a wróżki tajemne księgi magów. Aby odnowić handel i zaufanie, musimy udowodnić, że potrafimy sortować odnalezione rzeczy.</p>
@@ -343,7 +500,7 @@
             <p>Przeszukajcie runo leśne oraz tutejsze trakty, aby skompletować i posegregować zagubione przedmioty o następujących cechach:</p>
             <ul>
                 <li>Coś szkarłatnego (czerwonego) jak szaty magów</li>
-                <li>Coś o barwie złota (yellow) ze skarbca krasnoludów</li>
+                <li>Coś o barwie złota (żółty) ze skarbca krasnoludów</li>
                 <li>Coś idealnie okrągłego niczym tarcza strażnika</li>
                 <li>Coś podłużnego (długiego) na wzór elfickiej strzały</li>
                 <li>Coś szpiczastego niczym kapelusz czarodzieja</li>
@@ -355,7 +512,7 @@
             <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
         </div>
 
-        <div id="pt-totemlasu" class="quest-page">
+        <div id="q04" class="quest-page">
             <h2>Próba IV: Kamień Pamięci</h2>
             <div class="lore-box">
                 <p>Krainy zapomniały o dawnym przymierzu. Każda rasa zamknęła się w swojej warowni. Przepowiednia mówi jednak, że herby prawdziwych Wędrowców przywrócą pamięć o dawnej jedności.</p>
@@ -369,7 +526,7 @@
             <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
         </div>
 
-        <div id="pt-twierdza" class="quest-page">
+        <div id="q05" class="quest-page">
             <h2>Próba V: Leśny Architekt</h2>
             <div class="lore-box">
                 <p>Z powodu zniknięcia Szlaku, wielu podróżnych i małych leśnych duszków utknęło między krainami. Bezpieczne gospody opustoszały, a uchodźcy potrzebują schronienia przed nocnym chłodem.</p>
@@ -383,7 +540,7 @@
             <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
         </div>
 
-        <div id="pt-sercerycerza" class="quest-page">
+        <div id="q06" class="quest-page">
             <h2>Próba VI: Próba Dobrego Uczynku</h2>
             <div class="lore-box">
                 <p>Chaos sprawił, że mieszkańcy przestali sobie ufać. Magowie zamknęli wieże, a krasnoludy zaryglowały kopalnie. Aby stopić lody nienawiści, potrzebujemy starożytnej magii – bezinteresownej życzliwości rycerskiej.</p>
@@ -397,7 +554,7 @@
             <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
         </div>
 
-        <div id="pt-okoastrologa" class="quest-page">
+        <div id="q07" class="quest-page">
             <h2>Próba VII: Mistrz Szacowania</h2>
             <div class="lore-box">
                 <p>Magowie z wysokich wież potrzebują precyzyjnych danych do rzucenia czaru zaklęcia przestrzennego, który tymczasowo połączy brzegi rzeki, jednak ich przyrządy pomiarowe uległy zniszczeniu podczas wybuchu Zegara.</p>
@@ -411,7 +568,7 @@
             <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
         </div>
 
-        <div id="pt-straznik2min" class="quest-page">
+        <div id="q08" class="quest-page">
             <h2>Próba VIII: Wartownik Krainy</h2>
             <div class="lore-box">
                 <p>Dawni strażnicy bram zgubili swoje klucze i uciekli. Teraz wejść do krain pilnują dzikie trolle, które nie przepuszczą nikogo, kto nie wykaże się żelazną dyscypliną godną straży królewskiej.</p>
@@ -425,7 +582,7 @@
             <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
         </div>
 
-        <div id="pt-kroniki" class="quest-page">
+        <div id="q09" class="quest-page">
             <h2>Próba IX: Odkrywcy Źródeł</h2>
             <div class="lore-box">
                 <p>Starzy druidzi twierdzą, że prawda o naprawie Zegara Dróg jest zapisana w samych korzeniach tej krainy (parku). Musimy poznać historię tego miejsca, by zrozumieć jego starożytną magię.</p>
@@ -439,7 +596,7 @@
             <button class="btn-center" onclick="lockScroll()">Wróć na Szlak</button>
         </div>
 
-        <div id="pt-braterstwo" class="quest-page">
+        <div id="q10" class="quest-page">
             <h2>Próba X: Spotkanie Wędrowców</h2>
             <div class="lore-box">
                 <p>Przepowiednia mówi jasno: krainy połączy tylko ten, kto scali to, co zostało rozdzielone. Samotny patrol nie odbuduje Zegara Dróg – moc drzemie we wspólnocie i przełamaniu izolacji.</p>
@@ -454,28 +611,94 @@
         </div>
 
         <div class="scroll-footer">
-            Utworzono w Roku Pańskim 2026. Przepowiednia wypełnia się na Waszych oczach.
+            Utworzono w Roku Pańskim 2026. Przepowiednia wypełnia się na Waszych oczach.<br>
+            W razie pytań lub trudności zwróćcie się do <strong>druha Bartka Kubiczka</strong>.
         </div>
 
     </div>
 
     <script>
-        // Główna logika nawigacji krain
-        function revealQuest() {
+        const QUEST_MAP = {
+            "dc73552b0d6b76630b7b33d117a0771c946785506ad2092fff9fc96e866bbc28": "q01",
+            "8d49b4736e39d194c8a5374e8b50b582bb756b451d952ae8ae91708e1462d10a": "q02",
+            "22c913e4dfab236782d7f5f30fd4cbeb8848829e14b966a099138505ac0a4666": "q03",
+            "fb4ea2b44d762a2ae451fd24bbbaca5150183e24847643e4e7632270b73e1a31": "q04",
+            "b9578da585831cfd23f193b6f10f9419a8fc932c8b1b9d36b78d86f804ad0918": "q05",
+            "155531fed81ee3c64ebe9ea84f12138763c57a1a482fcd445065fedf6cbc54dc": "q06",
+            "b00bc1d0ad879bcc428a01a6720817499cd9f8a09a7f338e7548ae635b35dc59": "q07",
+            "bd89a8d98341dc81e916c02f2b930ebdd294002a4b25470218d2f207af6f4496": "q08",
+            "00b99a8a856a975dfce09cdb4b05f5d490baf7a2da76624253c6025c32fd2527": "q09",
+            "33b80bca506330e3c88fc348f556d7d7e4c194b587d26bf933280c5362a247e6": "q10"
+        };
+
+        async function sha256(text) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function getCompleted() {
+            return JSON.parse(localStorage.getItem('szlak_completed') || '[]');
+        }
+
+        function updateProgress() {
+            const completed = getCompleted();
+            document.getElementById('progress-count').textContent = completed.length;
+            for (let i = 1; i <= 10; i++) {
+                const qid = 'q' + String(i).padStart(2, '0');
+                const stamp = document.getElementById('s-' + qid);
+                if (stamp) stamp.classList.toggle('done', completed.includes(qid));
+            }
+        }
+
+        function completeQuest(questId, btn) {
+            const completed = getCompleted();
+            if (!completed.includes(questId)) {
+                completed.push(questId);
+                localStorage.setItem('szlak_completed', JSON.stringify(completed));
+            }
+            btn.textContent = '✓ Próba zaliczona!';
+            btn.disabled = true;
+            updateProgress();
+        }
+
+        async function revealQuest() {
             const inputField = document.getElementById('scroll-key');
-            const userInput = inputField.value.trim().toLowerCase(); 
+            const userInput = inputField.value.trim().toLowerCase();
             const errorMsg = document.getElementById('error-message');
             const gateScreen = document.getElementById('gate-screen');
-            const targetId = 'pt-' + userInput;
-            const targetElement = document.getElementById(targetId);
 
-            if (targetElement && targetElement.classList.contains('quest-page')) {
+            const hash = await sha256(userInput);
+            const targetId = QUEST_MAP[hash];
+            const targetElement = targetId ? document.getElementById(targetId) : null;
+
+            if (targetElement) {
                 gateScreen.style.display = 'none';
                 errorMsg.style.display = 'none';
                 targetElement.style.display = 'block';
-                window.scrollTo(0,0);
+
+                if (!targetElement.querySelector('.btn-complete')) {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-complete';
+                    btn.onclick = () => completeQuest(targetId, btn);
+                    targetElement.insertBefore(btn, targetElement.querySelector('.btn-center'));
+                }
+                const completeBtn = targetElement.querySelector('.btn-complete');
+                const completed = getCompleted();
+                if (completed.includes(targetId)) {
+                    completeBtn.textContent = '✓ Próba zaliczona!';
+                    completeBtn.disabled = true;
+                } else {
+                    completeBtn.textContent = '✦ Zalicz próbę';
+                    completeBtn.disabled = false;
+                }
+
+                window.scrollTo(0, 0);
             } else {
                 errorMsg.style.display = 'block';
+                inputField.classList.remove('shake');
+                void inputField.offsetWidth;
+                inputField.classList.add('shake');
+                inputField.addEventListener('animationend', () => inputField.classList.remove('shake'), { once: true });
             }
         }
 
@@ -487,7 +710,8 @@
             document.getElementById('scroll-key').value = '';
             document.getElementById('error-message').style.display = 'none';
             document.getElementById('gate-screen').style.display = 'block';
-            window.scrollTo(0,0);
+            updateProgress();
+            window.scrollTo(0, 0);
         }
 
         function handleKeyPress(event) {
@@ -495,6 +719,8 @@
                 revealQuest();
             }
         }
+
+        updateProgress();
 
         const targetDate = new Date("June 20, 2026 12:30:00").getTime();
 
